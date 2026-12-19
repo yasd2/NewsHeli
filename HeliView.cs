@@ -16,7 +16,7 @@ public class HeliView
     static string HELI_TYPE => Config.HeliType.ToLower();
 
     static bool customCameraActive = false;
-    static Camera customCamera = new Camera(false);
+    static Camera customCamera { get; set; }
     static Vehicle heli = null;
     static Ped heliPilot = null;
     static LHandle pursuit;
@@ -45,6 +45,7 @@ public class HeliView
             Logger.HeliView("HeliView is disabled, aborting...");
             return;
         }
+        else customCamera = new Camera(false);
 
         Functions.OnOnDutyStateChanged += OnOnDutyStateChangedHandler;
 
@@ -72,6 +73,9 @@ public class HeliView
 
             void ProcessMenus()
             {
+                // 3s warten, um den Police Locker Camera Bug zu umgehen
+                GameFiber.Wait(3000);
+
                 while (true)
                 {
                     GameFiber.Yield();

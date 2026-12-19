@@ -24,7 +24,6 @@ public class Main : Plugin
         MainFiber.Start();
 
         // Start HeliView, a gta camera with a news interface
-        //HeliView.Initialize();
         HeliView.Initialize();
     }
 
@@ -36,7 +35,6 @@ public class Main : Plugin
         Logger.Log($"NewsHeli {Assembly.GetExecutingAssembly().GetName().Version} has been unloaded");
 
         // Unloads the HeliView interface
-        //HeliView.Finally();
         HeliView.Finally();
 
         // Clears entites and aborts tasks

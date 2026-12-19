@@ -1,6 +1,4 @@
-﻿using Rage;
-
-namespace NewsHeli.Utils;
+﻿namespace NewsHeli.Utils;
 
 /// <summary>
 /// Here are all settings for the ini.
